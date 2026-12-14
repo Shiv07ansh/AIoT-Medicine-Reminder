@@ -1,5 +1,4 @@
 # KWS Model
----
 
 ## Goal
 
