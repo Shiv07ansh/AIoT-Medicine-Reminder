@@ -1,4 +1,4 @@
-# KWS Model — 
+# KWS Model
 ---
 
 ## Goal
