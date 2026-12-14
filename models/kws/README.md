@@ -1,8 +1,4 @@
-# KWS Model — Training Decisions Log
-
-Chronological record of decisions made during KWS training.
-Trained entirely in Edge Impulse — no custom training code.
-
+# KWS Model — 
 ---
 
 ## Goal
