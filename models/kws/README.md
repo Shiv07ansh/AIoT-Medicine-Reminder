@@ -58,23 +58,23 @@ Frequency range: confirm from Edge Impulse project DSP settings.
 
 ## Architecture
 
-2D CNN treating the MFE feature matrix as an image.
-```
-Input: [49, 40] MFE features
-Conv2D (32 filters, 3x3, ReLU)   → (96, 38, 32)
-MaxPooling2D (2x2)                → (48, 19, 32)
-Conv2D (64 filters, 3x3, ReLU)   → (46, 17, 64)
-MaxPooling2D (2x2)                → (23, 8, 64)
-Flatten                           → (11776)
-Dense (64, ReLU)                  → (64)
-Dense + Softmax                   → (7)
-```
 
-Note: paper described 1D depthwise separable CNN but the actual 
-exported model summary confirmed 2D Conv architecture above. 
-The model summary is the ground truth.
+1D CNN (Convolutional Neural Network) processing Mel-frequency energy (MFE) features for binary keyword spotting.
 
----
+| Layer | Output Shape | Params |
+|-------|-------------|--------|
+| Input | (40, 1) | 0 |
+| Reshape (40 columns) | (40, 1) | 0 |
+| Conv1D (16 filters, kernel size 3, ReLU) | (40, 16) | 64 |
+| MaxPooling1D (pool size 2) | (20, 16) | 0 |
+| Dropout (0.25) | (20, 16) | 0 |
+| Conv1D (32 filters, kernel size 3, ReLU) | (20, 32) | 1,568 |
+| MaxPooling1D (pool size 2) | (10, 32) | 0 |
+| Dropout (0.25) | (10, 32) | 0 |
+| Flatten | (320) | 0 |
+| Dense + Softmax (2 classes) | (2) | 642 |
+| **Total** | | **2,274** |
+
 
 ## Training Configuration
 
