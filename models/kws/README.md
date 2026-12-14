@@ -108,8 +108,7 @@ Use MicroMutableOpResolver, not AllOpsResolver.
 AllOpsResolver loads backpropagation ops unnecessary for inference
 and caused SRAM overflow.
 
-Ops to register (identified via micro_mutable_op_resolver.h 
-error codes at runtime, not from Netron):
+Ops to register :
 - DepthwiseConv2D
 - Conv2D
 - MaxPool2D
