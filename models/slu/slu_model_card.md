@@ -2,30 +2,27 @@
 
 ## Summary
 
-8-class intent classifier that activates after a KWS trigger. 
-Classifies the user's verbal response into one of 8 intent 
-categories and routes the system to the appropriate action.
+The Spoken Language Understanding (SLU) model performs on-device intent classification from spoken user responses.
 
-Operates on tokenized text, not raw audio. This is a deliberate 
-architectural choice — text representation normalises away speaker 
-variation and noise that does not affect semantic meaning.
+It receives audio features extracted from the same utterance captured by the continuously running Keyword Spotting (KWS) subsystem. It classifies the utterance into one of eight intent categories and passes the predicted intent to the system's control logic.
+
+The model runs locally on the ESP32-S3 using TensorFlow Lite Micro.
 
 ---
 
 ## Architecture
 
-Embedding + GlobalAveragePooling + Dense classifier.
+Model type: 2D Convolutional Neural Network (CNN)
 
-| Layer                  | Output Shape | Notes                          |
-| ---------------------- | ------------ | ------------------------------ |
-| Embedding              | (15, 150)    | vocab=1500, input_length=15    |
-| GlobalAveragePooling1D | (150)        | lightweight alternative to GRU |
-| Dense (94, ReLU)       | (94)         |                                |
-| Dropout (0.3)          | (94)         |                                |
-| Dense + Softmax        | (8)          | intent probabilities           |
+Input representation: Mel Filterbank Energy (MFE) features
 
-**Trained in:** Keras on Google Colab  
-**Quantization:** int8 post-training
+Input shape: 49 × 40
+
+Output classes: 8
+
+Output activation: Softmax
+
+Quantization: int8 post-training quantization
 
 ---
 
