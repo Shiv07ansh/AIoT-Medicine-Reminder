@@ -10,17 +10,27 @@ model — SLU only activates on a positive KWS detection.
 
 ## Architecture
 
-2D CNN operating on MFE spectrogram features.
+### Model Architecture
+
+The Keyword Spotting (KWS) model uses a 1D Convolutional Neural Network (1D CNN).
+It processes extracted audio features through two convolution-and-pooling blocks,
+followed by dropout regularization, flattening, and a two-class output layer.
+
+The model distinguishes between background noise and the target keyword.
 
 | Layer | Output Shape | Params |
 |-------|-------------|--------|
-| Conv2D (32 filters, 3x3, ReLU) | (96, 38, 32) | 320 |
-| MaxPooling2D (2x2) | (48, 19, 32) | 0 |
-| Conv2D (64 filters, 3x3, ReLU) | (46, 17, 64) | 18,496 |
-| MaxPooling2D (2x2) | (23, 8, 64) | 0 |
-| Flatten | (11776) | 0 |
-| Dense (64, ReLU) | (64) | 753,728 |
-| Dense + Softmax | (7) | 455 |
+| Input | (98, 40) | 0 |
+| Reshape | (98, 40, 1) | 0 |
+| Conv1D (16 filters, kernel size 3, ReLU, same padding) | (98, 16) | 1,936 |
+| MaxPooling1D (pool size 2) | (49, 16) | 0 |
+| Dropout (0.25) | (49, 16) | 0 |
+| Conv1D (32 filters, kernel size 3, ReLU, same padding) | (49, 32) | 1,568 |
+| MaxPooling1D (pool size 2) | (25, 32) | 0 |
+| Dropout (0.25) | (25, 32) | 0 |
+| Flatten | (800) | 0 |
+| Dense + Softmax (2 classes) | (2) | 1,602 |
+| **Total** | | **5,106** |
 
 **Total parameters:** ~773,000  
 **Trained in:** Edge Impulse  
@@ -39,6 +49,17 @@ model — SLU only activates on a positive KWS detection.
 | Raw feature shape | 98x40 |
 | Model input shape | 49x40 (pairs averaged) |
 | Quantization | int8 |
+
+---
+
+## Output Classes
+
+The KWS model performs binary classification:
+
+| Class | Description |
+|-------|-------------|
+| 0 | Noise (no target keyword detected) |
+| 1 | Keyword (target trigger phrase detected) |
 
 ---
 
