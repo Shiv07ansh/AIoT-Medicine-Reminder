@@ -26,15 +26,34 @@ Quantization: int8 post-training quantization
 
 ---
 
-## Input
+| Layer | Configuration |
+|-----------|-------|
+| Input | 49 × 40 × 1 |
+| Conv2D | 32 filters, 3 × 3, ReLU |
+| MaxPooling2D | 2 x 2 |
+| Conv2D | 64 filters, 3 × 3, ReLU |
+| MaxPooling2D | 2 x 2 |
+| Flatten | Feature vector |
+| Dense | 64 units, ReLU |
+| Dense | 8 units, Softmax |
+
+---
+## Audio Input and Feature Extraction
+
 
 | Parameter | Value |
 |-----------|-------|
-| Input type | Tokenized text sequence |
-| Vocabulary size | 1,500 |
-| Max sequence length | 15 tokens |
-| OOV token | `<OOV>` |
-| Padding | Post-padding with zeros |
+| Microphone | INMP441 I²S MEMS |
+| Sampling rate | 16 kHz | 
+| Sample format | 16-bit mono | 
+| Frame length | 30 ms (480 samples) | 
+| Frame stride | 10 ms (160 samples) | 
+| FFT length | 512 | 
+| Mel filterbanks | 40 | 
+| Raw feature frames | 98 | 
+| Model input | 49 × 40 | 
+
+Adjacent feature frames are averaged to reduce the temporal dimension from 98 to 49 frames.
 
 ---
 
